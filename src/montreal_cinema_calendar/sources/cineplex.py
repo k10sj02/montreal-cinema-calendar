@@ -46,8 +46,10 @@ class CineplexForumSource:
                 for movie in day.get("movies", []):
                     events.extend(self._screenings(movie))
 
-        if published_dates:
-            self.coverage_end = max(published_dates)
+        if not published_dates:
+            raise RuntimeError(f"Cineplex returned no schedule dates for theatre {self.theatre_id}")
+        self.coverage_end = max(published_dates)
+        self.covered_days = set(published_dates) & wanted
         return events
 
     def _screenings(self, movie: dict) -> list[Screening]:
@@ -64,7 +66,9 @@ class CineplexForumSource:
                 start_value = session.get("showStartDateTime")
                 if session_id is None or not start_value:
                     continue
-                start = datetime.fromisoformat(start_value).replace(tzinfo=ZoneInfo(TZID))
+                start = datetime.fromisoformat(start_value)
+                zone = ZoneInfo(TZID)
+                start = start.astimezone(zone) if start.tzinfo else start.replace(tzinfo=zone)
                 ticket_url = session.get("ticketingUrl", "")
                 details = []
                 if movie.get("localRating"):
@@ -88,3 +92,13 @@ class CineplexForumSource:
                     room=session.get("auditorium", ""),
                 ))
         return results
+
+
+class CineplexQuartierLatinSource(CineplexForumSource):
+    name = "cineplex-quartier-latin"
+    theatre_id = 9172
+    venue = "Cinéma Cineplex Odeon Quartier Latin"
+    address = "350 rue Émery, Montréal, QC H2X 1J1"
+    api_url = CineplexForumSource.api_url.replace(
+        f"LocationId={CineplexForumSource.theatre_id}", f"LocationId={theatre_id}"
+    )

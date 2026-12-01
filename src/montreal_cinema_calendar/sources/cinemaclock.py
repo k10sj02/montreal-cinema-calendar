@@ -22,7 +22,8 @@ class CinemaClockSource:
 
     def __init__(self, fetcher):
         self.fetcher = fetcher
-        self.coverage_end: date | None = None
+        self.venue_coverage: dict[str, set[date]] = {}
+        self.venue_errors: dict[str, str] = {}
 
     def fetch(self, days: list[date]) -> list[Screening]:
         listing = BeautifulSoup(self._get(self.listing_url), "html.parser")
@@ -35,17 +36,23 @@ class CinemaClockSource:
             raise RuntimeError("CinemaClock Montréal cinema list contained no venues")
 
         wanted = {(value.month, value.day): value for value in days}
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            pages = list(pool.map(self._fetch_page, paths))
-
+        self.venue_coverage.clear()
+        self.venue_errors.clear()
         events: list[Screening] = []
-        covered_dates: list[date] = []
-        for path, html in pages:
-            parsed, dates = self._parse_theatre(path, html, wanted)
-            events.extend(parsed)
-            covered_dates.extend(dates)
-        if covered_dates:
-            self.coverage_end = max(covered_dates)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            pages = {path: pool.submit(self._fetch_page, path) for path in paths}
+            for path, page in pages.items():
+                try:
+                    _, html = page.result()
+                    parsed, dates = self._parse_theatre(path, html, wanted)
+                except (RuntimeError, ValueError) as exc:
+                    self.venue_errors[path] = str(exc)
+                    continue
+                events.extend(parsed)
+                if parsed:
+                    self.venue_coverage.setdefault(parsed[0].venue, set()).update(dates)
+        if not events and self.venue_errors:
+            raise RuntimeError(f"No CinemaClock screenings parsed; {len(self.venue_errors)} venue errors")
         return events
 
     def _fetch_page(self, path: str) -> tuple[str, str]:
@@ -70,7 +77,7 @@ class CinemaClockSource:
         for block in soup.select("div.showtimeblock.movie"):
             title_link = block.select_one("h3.movietitle a")
             if not title_link:
-                continue
+                raise ValueError("CinemaClock movie block has no title link")
             title = unescape(title_link.get_text(" ", strip=True))
             movie_url = urljoin(self.base_url, title_link.get("href", page_url))
             runtime = _runtime(block)
@@ -81,31 +88,35 @@ class CinemaClockSource:
             for presentation in block.select("div.filall"):
                 format_label = _format(presentation)
                 for paragraph in presentation.select("p.times, p.timesother"):
-                    for date_label in paragraph.select("u"):
+                    date_labels = paragraph.select("u")
+                    if not date_labels and paragraph.select(".tix"):
+                        raise ValueError("CinemaClock showtimes have no date label")
+                    for date_label in date_labels:
                         match = re.search(
                             r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})",
                             date_label.get_text(" ", strip=True),
                         )
                         if not match:
-                            continue
+                            raise ValueError("CinemaClock showtime has an unrecognized date label")
                         event_date = wanted.get((_MONTHS[match.group(1)], int(match.group(2))))
                         if not event_date:
                             continue
-                        covered_dates.append(event_date)
                         times = date_label.find_next_sibling("i")
-                        if times is None:
-                            continue
-                        for showtime in times.select("span.tix[data-time]"):
+                        showtimes = times.select("span.tix") if times else []
+                        if not showtimes:
+                            raise ValueError("CinemaClock date has no recognizable showtimes")
+                        covered_dates.append(event_date)
+                        for showtime in showtimes:
                             raw_time = showtime.get("data-time", "").zfill(4)
-                            if not raw_time.isdigit() or len(raw_time) != 4:
-                                continue
+                            if not showtime.get("data-time") or not raw_time.isdigit() or len(raw_time) != 4:
+                                raise ValueError("CinemaClock showtime has an invalid start time")
                             start = datetime(
                                 event_date.year, event_date.month, event_date.day,
                                 int(raw_time[:2]), int(raw_time[2:]), tzinfo=ZoneInfo(TZID),
                             )
                             source_id = showtime.get("id")
                             if not source_id:
-                                continue
+                                raise ValueError("CinemaClock showtime has no session ID")
                             events.append(Screening(
                                 source=self.name, source_id=source_id, title=title, start=start,
                                 venue=venue, address=address, url=movie_url,

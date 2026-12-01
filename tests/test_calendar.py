@@ -65,6 +65,19 @@ def test_partial_source_only_cancels_dates_in_coverage():
     assert by_id["later"].status == "CONFIRMED"
 
 
+def test_cinemaclock_cancellation_requires_verified_venue_and_date():
+    old = sample("cinemaclock-montreal", "old")
+    previous = {old.uid: old}
+    day = old.start.date()
+    other_venue = {old.source: {"Another venue": {day}}}
+    assert reconcile([], previous, {old.source}, day, venue_coverage=other_venue) == [old]
+
+    covered_venue = {old.source: {old.venue: {day}}}
+    cancelled, = reconcile([], previous, {old.source}, day, venue_coverage=covered_venue)
+    assert cancelled.status == "CANCELLED"
+    assert reconcile([], {old.uid: cancelled}, {old.source}, day, venue_coverage=covered_venue) == [cancelled]
+
+
 def test_partial_source_cancels_legacy_cinematheque_entries_outside_coverage():
     legacy = Screening(**{**sample("cinematheque-quebecoise", "cinematheque|20261101T1830").__dict__, "start": datetime(2026,11,1,18,30,tzinfo=ZoneInfo(TZID))})
     got = reconcile([], {legacy.uid: legacy}, {"cinematheque-quebecoise"}, date(2026,10,10), {"cinematheque-quebecoise": date(2026,10,15)})

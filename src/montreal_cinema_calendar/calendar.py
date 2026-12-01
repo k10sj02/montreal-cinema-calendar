@@ -23,7 +23,8 @@ def merge(events: list[Screening]) -> list[Screening]:
     unique = list(by_uid.values())
     by_screening: dict[tuple, list[Screening]] = {}
     for event in unique:
-        key = (event.start, _plain(event.title), _venue(event.venue))
+        title = re.sub(r"\s*\((?:version française|v\.f\.)\)\s*$|\s+v\.f\.$", "", event.title, flags=re.I)
+        key = (event.start, _plain(title), _venue(event.venue))
         by_screening.setdefault(key, []).append(event)
 
     output: list[Screening] = []
@@ -40,7 +41,7 @@ def _plain(value: str) -> str:
 
 def _venue(value: str) -> str:
     words = _plain(value).split()
-    generic = {"cinema", "cinemas", "cineplex", "theatre", "theater", "vip", "et", "and"}
+    generic = {"cinema", "cinemas", "cineplex", "odeon", "theatre", "theater", "vip", "et", "and"}
     return " ".join(word for word in words if word not in generic)
 
 
@@ -50,17 +51,25 @@ def load_state(path: Path) -> dict[str, Screening]:
     return {item["uid"]: Screening.from_dict(item["event"]) for item in json.loads(path.read_text())["events"]}
 
 
-def reconcile(current: list[Screening], previous: dict[str, Screening], successful_sources: set[str], today: date, coverage_ends: dict[str, date] | None = None) -> list[Screening]:
+def reconcile(current: list[Screening], previous: dict[str, Screening], successful_sources: set[str], today: date, coverage_ends: dict[str, date] | None = None, *, venue_coverage=None, source_days=None) -> list[Screening]:
     coverage_ends = coverage_ends or {}
+    venue_coverage = venue_coverage or {}
+    source_days = source_days or {}
     output = {event.uid: event for event in current}
     for uid, old in previous.items():
         if uid in output or old.start.date() < today:
             continue
         covered = old.source not in coverage_ends or old.start.date() <= coverage_ends[old.source]
+        if old.source in venue_coverage:
+            covered = old.start.date() in venue_coverage[old.source].get(old.venue, set())
+        if old.source in source_days:
+            covered = old.start.date() in source_days[old.source]
         legacy_cinematheque = old.source == "cinematheque-quebecoise" and old.source_id.startswith("cinematheque|")
         if old.source in successful_sources and (covered or legacy_cinematheque):
             # Missing from a successfully refreshed source means removed/cancelled.
-            output[uid] = replace(old, status="CANCELLED", description=old.description + "\nRemoved from the official schedule.")
+            output[uid] = old if old.status == "CANCELLED" else replace(
+                old, status="CANCELLED", description=old.description + "\nRemoved from the source schedule."
+            )
         else:
             # Source outage: retain last known data, never create false cancellations.
             output[uid] = old

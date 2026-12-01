@@ -38,3 +38,19 @@ def test_parses_cinemaclock_same_day_showtime():
     assert event.language == "English"
     assert event.format == "Standard auditorium · Optional: Closed Captions"
     assert "Québec rating: 13+" in event.description
+
+
+def test_malformed_venue_is_reported_and_other_venues_keep_their_screenings():
+    class Fetcher:
+        def get(self, url, *, headers):
+            if url.endswith("/movie-theaters"):
+                return '<a href="/movie-theaters/good">Good</a><a href="/movie-theaters/broken">Broken</a>'
+            if url.endswith("/broken"):
+                return HTML.replace('data-time="2210"', "")
+            return HTML
+
+    source = CinemaClockSource(Fetcher())
+    day = date(2026, 11, 6)
+    event, = source.fetch([day])
+    assert source.venue_coverage == {event.venue: {day}}
+    assert "invalid start time" in source.venue_errors["/movie-theaters/broken"]

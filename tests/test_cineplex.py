@@ -1,6 +1,7 @@
 from datetime import date
 
-from montreal_cinema_calendar.sources.cineplex import CineplexForumSource
+from montreal_cinema_calendar.sources.cineplex import CineplexForumSource, CineplexQuartierLatinSource
+from montreal_cinema_calendar.ics import render
 
 
 class FakeFetcher:
@@ -67,3 +68,28 @@ def test_forum_ignores_dates_outside_requested_window():
     source = CineplexForumSource(fetcher)
     assert source.fetch([date(2026, 11, 6)]) == []
     assert source.coverage_end == date(2027, 1, 1)
+
+
+def test_quartier_latin_missing_films_reach_the_feed():
+    day = date(2026, 11, 30)
+    films = [
+        ("Club Kid: Enfant de la nuit", [(600864, "19:15"), (600866, "22:10")]),
+        ("Elsinore (version française)", [(600856, "18:55"), (600876, "22:15")]),
+    ]
+    movies = [{
+        "name": title,
+        "experiences": [{"sessions": [
+            {"vistaSessionId": session, "showStartDateTime": f"{day}T{time}:00"}
+            for session, time in sessions
+        ]}],
+    } for title, sessions in films]
+    fetcher = FakeFetcher([{"theatreId": 9172, "dates": [
+        {"startDate": str(day), "movies": movies},
+    ]}])
+    source = CineplexQuartierLatinSource(fetcher)
+    feed = render(source.fetch([day]))
+    assert fetcher.request[0].endswith("LocationId=9172")
+    assert source.covered_days == {day}
+    assert feed.count("BEGIN:VEVENT") == 4
+    for time in ("1915", "2210", "1855", "2215"):
+        assert f"DTSTART;TZID=America/Toronto:20261130T{time}00" in feed
