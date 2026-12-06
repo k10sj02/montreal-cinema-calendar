@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-06T02:31:37.750647-05:00",
-  "count": 6077,
+  "generated": "2026-12-06T15:30:30.685651-05:00",
+  "count": 6098,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
@@ -16,6 +16,7 @@
     "cinemaclock-montreal": {
       "/movie-theaters/cine-groulx-cabaret-bmo-sainte-therese": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/cine-quartier-verdun-multicaus": "CinemaClock date has no recognizable showtimes",
+      "/movie-theaters/cinema-elysee": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/guzzo-mega-plex-terrebonne-14": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/station-vu": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/theatre-outremont": "CinemaClock date has no recognizable showtimes",
@@ -30,7 +31,8 @@
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "Capitol Saint-Jean": [
         "2026-12-06",
@@ -66,14 +68,16 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-11"
       ],
       "Ciné Starz Deluxe Cavendish": [
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "Ciné Starz Deluxe Sources": [
         "2026-12-06",
@@ -124,7 +128,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "Cinéma Cineplex Quartier Latin": [
         "2026-12-06",
@@ -151,15 +156,9 @@
         "2026-12-11",
         "2026-12-13"
       ],
-      "Cinéma Élysée": [
-        "2026-12-06",
-        "2026-12-07",
-        "2026-12-08",
-        "2026-12-09",
-        "2026-12-10"
-      ],
       "Cinéma Moderne": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "Cinéma Princess Cowansville": [
         "2026-12-06",
@@ -183,14 +182,16 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "Cinéma St-Laurent": [
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "Cinéma Triomphe": [
         "2026-12-06",
@@ -211,7 +212,8 @@
         "2026-12-14",
         "2026-12-15",
         "2026-12-16",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-19"
       ],
       "Cineplex Forum & VIP": [
         "2026-12-06",
@@ -219,21 +221,24 @@
         "2026-12-08",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-12"
       ],
       "Cineplex Kirkland": [
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "Cineplex Laval": [
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "Cineplex Odeon Brossard Dix30 & VIP": [
         "2026-12-06",
@@ -262,7 +267,8 @@
         "2026-12-07",
         "2026-12-08",
         "2026-12-09",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-12"
       ],
       "StarCité Montréal": [
         "2026-12-06",
