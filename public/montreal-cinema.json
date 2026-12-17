@@ -1,8 +1,9 @@
 {
-  "generated": "2026-12-17T08:04:59.301009-05:00",
-  "count": 9070,
+  "generated": "2026-12-17T17:05:03.193996-05:00",
+  "count": 9199,
   "sources_ok": [
     "cinema-politica-concordia",
+    "cinema-public",
     "cinemacinema",
     "cinemaclock-montreal",
     "cinematheque-quebecoise",
@@ -10,9 +11,7 @@
     "cineplex-quartier-latin",
     "microcinema-film-clubs"
   ],
-  "errors": {
-    "cinema-public": "Unable to fetch https://cinemapublic.ca/horaire/: timed out"
-  },
+  "errors": {},
   "venue_errors": {
     "cinemaclock-montreal": {
       "/movie-theaters/guzzo-mega-plex-terrebonne-14": "CinemaClock date has no recognizable showtimes",
@@ -96,7 +95,8 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
       "Ciné Starz Longueuil": [
         "2026-12-17",
@@ -162,7 +162,8 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-26"
       ],
       "Cinéma du Parc": [
         "2026-12-17",
