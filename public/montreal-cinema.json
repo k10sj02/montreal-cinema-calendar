@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T07:44:45.847455-05:00",
-  "count": 9083,
+  "generated": "2026-12-18T16:59:04.470984-05:00",
+  "count": 9088,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
@@ -14,6 +14,7 @@
   "errors": {},
   "venue_errors": {
     "cinemaclock-montreal": {
+      "/movie-theaters/guzzo-mega-plex-terrebonne-14": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/theatre-outremont": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/welden-theatre": "CinemaClock date has no recognizable showtimes"
     }
