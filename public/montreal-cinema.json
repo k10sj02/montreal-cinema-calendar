@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T08:48:15.303398-05:00",
-  "count": 7350,
+  "generated": "2026-12-23T17:56:17.040240-05:00",
+  "count": 8717,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
@@ -14,6 +14,7 @@
   "errors": {},
   "venue_errors": {
     "cinemaclock-montreal": {
+      "/movie-theaters/cinema-moderne": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/guzzo-mega-plex-terrebonne-14": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/theatre-outremont": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/welden-theatre": "CinemaClock date has no recognizable showtimes"
@@ -104,7 +105,8 @@
         "2026-12-25",
         "2026-12-26",
         "2026-12-27",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29"
       ],
       "Ciné Starz Taschereau": [
         "2026-12-23",
@@ -133,7 +135,8 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "Cinéma Beloeil": [
         "2026-12-23",
@@ -267,7 +270,8 @@
         "2026-12-25",
         "2026-12-26",
         "2026-12-27",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29"
       ],
       "Cineplex Odeon Carrefour Dorion": [
         "2026-12-23",
