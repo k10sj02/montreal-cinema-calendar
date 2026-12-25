@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T08:46:04.101975-05:00",
-  "count": 9073,
+  "generated": "2026-12-25T17:54:36.254295-05:00",
+  "count": 9082,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
@@ -14,6 +14,7 @@
   "errors": {},
   "venue_errors": {
     "cinemaclock-montreal": {
+      "/movie-theaters/cinema-elysee": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/cinema-moderne": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/theatre-outremont": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/welden-theatre": "CinemaClock date has no recognizable showtimes"
@@ -158,7 +159,8 @@
         "2026-12-27",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "Cinéma du Musée": [
         "2026-12-25",
@@ -169,7 +171,8 @@
         "2026-12-30",
         "2026-12-31",
         "2027-01-01",
-        "2027-01-02"
+        "2027-01-02",
+        "2027-01-03"
       ],
       "Cinéma du Parc": [
         "2026-12-25",
@@ -182,15 +185,6 @@
         "2027-01-01",
         "2027-01-02",
         "2027-01-03"
-      ],
-      "Cinéma Élysée": [
-        "2026-12-25",
-        "2026-12-26",
-        "2026-12-27",
-        "2026-12-28",
-        "2026-12-29",
-        "2026-12-30",
-        "2026-12-31"
       ],
       "Cinéma Princess Cowansville": [
         "2026-12-26",
