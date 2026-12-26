@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-25T17:54:36.254295-05:00",
-  "count": 9082,
+  "generated": "2026-12-26T00:52:51.315973-05:00",
+  "count": 7945,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
     "cinemacinema",
     "cinemaclock-montreal",
-    "cinematheque-quebecoise",
     "cineplex-forum",
     "cineplex-quartier-latin",
     "microcinema-film-clubs"
   ],
-  "errors": {},
+  "errors": {
+    "cinematheque-quebecoise": "Cinoche: no current screenings in structured schedule; Official programme: Unable to fetch https://r.jina.ai/https://www.cinematheque.qc.ca/fr/programme/: Client error '401 Unauthorized' for url 'https://r.jina.ai/https://www.cinematheque.qc.ca/fr/programme/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401"
+  },
   "venue_errors": {
     "cinemaclock-montreal": {
-      "/movie-theaters/cinema-elysee": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/cinema-moderne": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/theatre-outremont": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/welden-theatre": "CinemaClock date has no recognizable showtimes"
@@ -23,7 +23,6 @@
   "venue_coverage": {
     "cinemaclock-montreal": {
       "Banque Scotia Montréal": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -32,7 +31,6 @@
         "2026-12-31"
       ],
       "Capitol Saint-Jean": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -41,7 +39,6 @@
         "2026-12-31"
       ],
       "Carnaval": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -61,7 +58,6 @@
         "2027-01-18"
       ],
       "Carrefour Angrignon": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -70,7 +66,6 @@
         "2026-12-31"
       ],
       "Carrefour du Nord Saint-Jérôme": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -79,7 +74,6 @@
         "2026-12-31"
       ],
       "Ciné Starz Deluxe Cavendish": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -88,7 +82,6 @@
         "2026-12-31"
       ],
       "Ciné Starz Deluxe Sources": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -97,7 +90,6 @@
         "2026-12-31"
       ],
       "Ciné Starz Lacordaire": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -106,7 +98,6 @@
         "2026-12-31"
       ],
       "Ciné Starz Longueuil": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -115,7 +106,6 @@
         "2026-12-31"
       ],
       "Ciné Starz Taschereau": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -124,7 +114,6 @@
         "2026-12-31"
       ],
       "Cinéma 7 Valleyfield": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -133,7 +122,6 @@
         "2026-12-31"
       ],
       "Cinéma Beaubien": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -145,7 +133,6 @@
         "2027-01-03"
       ],
       "Cinéma Beloeil": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -154,7 +141,6 @@
         "2026-12-31"
       ],
       "Cinéma Cineplex Quartier Latin": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -163,7 +149,6 @@
         "2026-12-31"
       ],
       "Cinéma du Musée": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -175,7 +160,6 @@
         "2027-01-03"
       ],
       "Cinéma du Parc": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -185,6 +169,14 @@
         "2027-01-01",
         "2027-01-02",
         "2027-01-03"
+      ],
+      "Cinéma Élysée": [
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
       ],
       "Cinéma Princess Cowansville": [
         "2026-12-26",
@@ -204,7 +196,6 @@
         "2027-01-03"
       ],
       "Cinéma RGFM Joliette": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -213,7 +204,6 @@
         "2026-12-31"
       ],
       "Cinéma St-Laurent": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -222,7 +212,6 @@
         "2026-12-31"
       ],
       "Cinéma Triomphe": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -237,7 +226,6 @@
         "2027-01-07"
       ],
       "Cineplex Forum & VIP": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -246,7 +234,6 @@
         "2026-12-31"
       ],
       "Cineplex Kirkland": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -255,7 +242,6 @@
         "2026-12-31"
       ],
       "Cineplex Laval": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -264,7 +250,6 @@
         "2026-12-31"
       ],
       "Cineplex Odeon Brossard Dix30 & VIP": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -273,7 +258,6 @@
         "2026-12-31"
       ],
       "Cineplex Odeon Carrefour Dorion": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -282,7 +266,6 @@
         "2026-12-31"
       ],
       "Cineplex Royalmount": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -291,7 +274,6 @@
         "2026-12-31"
       ],
       "Saint-Hyacinthe": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
@@ -300,7 +282,6 @@
         "2026-12-31"
       ],
       "StarCité Montréal": [
-        "2026-12-25",
         "2026-12-26",
         "2026-12-27",
         "2026-12-28",
