@@ -1,17 +1,18 @@
 {
-  "generated": "2026-12-27T08:15:39.313589-05:00",
-  "count": 6983,
+  "generated": "2026-12-27T17:16:29.693819-05:00",
+  "count": 7061,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
     "cinemacinema",
     "cinemaclock-montreal",
-    "cinematheque-quebecoise",
     "cineplex-forum",
     "cineplex-quartier-latin",
     "microcinema-film-clubs"
   ],
-  "errors": {},
+  "errors": {
+    "cinematheque-quebecoise": "Cinoche: no current screenings in structured schedule; Official programme: Unable to fetch https://r.jina.ai/https://www.cinematheque.qc.ca/fr/programme/: Client error '401 Unauthorized' for url 'https://r.jina.ai/https://www.cinematheque.qc.ca/fr/programme/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401"
+  },
   "venue_errors": {
     "cinemaclock-montreal": {
       "/movie-theaters/cinema-moderne": "CinemaClock date has no recognizable showtimes",
@@ -123,7 +124,8 @@
         "2027-01-01",
         "2027-01-02",
         "2027-01-03",
-        "2027-01-04"
+        "2027-01-04",
+        "2027-01-05"
       ],
       "Cinéma Beloeil": [
         "2026-12-27",
