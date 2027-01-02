@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T01:12:54.082231-05:00",
-  "count": 7110,
+  "generated": "2027-01-02T08:44:08.807232-05:00",
+  "count": 7114,
   "sources_ok": [
     "cinema-politica-concordia",
     "cinema-public",
@@ -15,6 +15,7 @@
   },
   "venue_errors": {
     "cinemaclock-montreal": {
+      "/movie-theaters/cine-groulx-cabaret-bmo-sainte-therese": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/cinema-moderne": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/station-vu": "CinemaClock date has no recognizable showtimes",
       "/movie-theaters/theatre-outremont": "CinemaClock date has no recognizable showtimes",
@@ -29,7 +30,8 @@
         "2027-01-04",
         "2027-01-05",
         "2027-01-06",
-        "2027-01-07"
+        "2027-01-07",
+        "2027-01-08"
       ],
       "Capitol Saint-Jean": [
         "2027-01-02",
@@ -220,7 +222,8 @@
         "2027-01-04",
         "2027-01-05",
         "2027-01-06",
-        "2027-01-07"
+        "2027-01-07",
+        "2027-01-08"
       ],
       "Cineplex Kirkland": [
         "2027-01-02",
